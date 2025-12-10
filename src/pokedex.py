@@ -5,6 +5,7 @@ Permite buscar por numero, agregar nuevos Pokemon y exportar a un .txt.
 """
 
 from typing import Dict
+from tabulate import tabulate
 from models.pokemon import Pokemon
 from models.pokedex import Pokedex
 
@@ -204,7 +205,6 @@ ABILITIES: Dict[int, list[str]] = {
     89: ["Stench", "Sticky-Hold"],
     90: ["Shell-Armor", "Skill-Link"],
     91: ["Shell-Armor", "Skill-Link"],
-    92: ["Levitate", "None"],
     92: ["Levitate", "Levitate"],
     93: ["Levitate", "Levitate"],
     94: ["Cursed-Body", "Cursed-Body"],
@@ -267,7 +267,8 @@ def loop_interactivo():
             num = int(entrada)
             poke = pokedex.buscar(num)
             if poke:
-                print(poke)
+                fila = [[poke.numero, poke.nombre, "/".join(poke.tipos), poke.region, "/".join(poke.habilidades)]]
+                print(tabulate(fila, headers=["Num", "Nombre", "Tipos", "Region", "Habs"], tablefmt="github"))
             else:
                 print("No encontrado.")
         elif opcion == "2":
@@ -278,12 +279,37 @@ def loop_interactivo():
             ids = pokedex.listar_ids()
             if not ids:
                 print("Pokedex vacia.")
-            for i in ids:
-                print(pokedex.buscar(i))
+            else:
+                filas = []
+                for i in ids:
+                    poke = pokedex.buscar(i)
+                    if poke:
+                        filas.append([
+                            poke.numero,
+                            poke.nombre,
+                            "/".join(poke.tipos),
+                            poke.region,
+                            "/".join(poke.habilidades),
+                        ])
+                print(tabulate(filas, headers=["Num", "Nombre", "Tipos", "Region", "Habs"], tablefmt="github"))
         elif opcion == "4":
             ruta = "pokedex.txt"
-            pokedex.exportar_txt(ruta)
-            print(f"Exportado a {ruta}")
+            # Exportar como tabla markdown
+            ids = pokedex.listar_ids()
+            filas = []
+            for i in ids:
+                poke = pokedex.buscar(i)
+                if poke:
+                    filas.append([
+                        poke.numero,
+                        poke.nombre,
+                        "/".join(poke.tipos),
+                        poke.region,
+                        "/".join(poke.habilidades),
+                    ])
+            with open(ruta, "w", encoding="utf-8") as f:
+                f.write(tabulate(filas, headers=["Num", "Nombre", "Tipos", "Region", "Habs"], tablefmt="github"))
+            print(f"Exportado a {ruta} (tabla markdown)")
         elif opcion == "5":
             break
         else:

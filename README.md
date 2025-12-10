@@ -20,8 +20,8 @@ Menu:
 
 1. Buscar por numero
 2. Agregar nuevo (numero, nombre, tipos separados por coma, region, habilidades separadas por coma). Si das menos de 2 habilidades se rellenan para que siempre haya 2.
-3. Listar todos
-4. Exportar a `pokedex.txt`
+3. Listar todos (tabla con tabulate)
+4. Exportar a `pokedex.txt` (tabla markdown con tabulate)
 5. Salir
 
 ## Datos
